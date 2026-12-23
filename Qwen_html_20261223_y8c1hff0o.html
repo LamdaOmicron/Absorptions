@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6f2638">
+<meta name="description" content="Яна, пойдем на свидание — приглашение от костяна">
+<title>Яна, пойдем на свидание ♥</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90' fill='%23c96a7e'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   ПАЛИТРА ПО РЕФЕРЕНСАМ
+   бордо (экран 1 и 4) · пудра (экран 2) · крем (экран 3)
+   ============================================================ */
+:root{
+  --wine:#6f2638;          /* фон 1-го и 4-го экрана */
+  --wine-deep:#5c1f2f;
+  --wine-soft:#8a3a4d;
+  --cream:#f4e9da;         /* текст на бордо */
+  --cream-dim:#d9b8bf;     /* приглушённый текст на бордо */
+  --blush:#f7e5e2;         /* фон 2-го экрана */
+  --paper:#fbf4ec;         /* фон 3-го экрана */
+  --rose:#c96a7e;
+  --rose-mark:#b76e79;     /* кавычка-цитата */
+  --muted-light:#9c6a74;   /* приглушённый текст на светлом */
+  --gold:#d3a15f;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --blob:240px;            /* размер «кружка»-блоба */
+  --cat-w:92px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  color:var(--wine);background:var(--wine);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font:inherit}
+::selection{background:var(--wine);color:var(--cream)}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--blush)}
+::-webkit-scrollbar-thumb{background:var(--wine);border-radius:8px}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.overline{font-size:12px;letter-spacing:.35em;text-transform:uppercase;font-weight:600}
+
+/* Плавные появления блоков */
+.js .reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Анимированная стрелка-переход (общая для всех экранов) */
+.scroll-cue{
+  display:grid;justify-items:center;gap:8px;text-decoration:none;
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  transition:opacity .3s;opacity:.85;
+}
+.scroll-cue:hover{opacity:1}
+.scroll-cue svg{animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ============================================================
+   ЭКРАН 1 — ХЕДЕР (бордо, композиция как в референсе)
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;
+  background:
+    radial-gradient(120% 90% at 72% 12%, #7a2c40 0%, var(--wine) 55%, var(--wine-deep) 100%);
+  color:var(--cream);
+  padding:clamp(28px,6vw,72px);
+  overflow:hidden;
+}
+.hero-layout{
+  width:100%;max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+}
+.hero-inner>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-inner>*:nth-child(1){animation-delay:.1s}
+.hero-inner>*:nth-child(2){animation-delay:.26s}
+.hero-inner>*:nth-child(3){animation-delay:.5s}
+.hero-inner>*:nth-child(4){animation-delay:.66s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .overline{color:var(--cream);opacity:.9}
+.hero-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.12;
+  margin:26px 0 24px;letter-spacing:.01em;
+}
+.hero-title span{display:block}
+.hero-sub{font-size:15px;color:var(--cream);opacity:.92;margin-bottom:26px}
+.hero-date{
+  display:inline-block;min-width:180px;width:fit-content;
+  border-top:1px solid rgba(244,233,218,.5);
+  border-bottom:1px solid rgba(244,233,218,.5);
+  padding:10px 2px;font-size:13px;letter-spacing:.08em;
+}
+/* курсивная подпись внизу слева — как «На двоих» в референсе */
+.hero-sign{
+  position:absolute;left:clamp(28px,6vw,72px);bottom:26px;
+  font-family:var(--serif);font-style:italic;font-size:17px;color:var(--cream);
+  opacity:0;animation:rise .9s ease .9s forwards;
+}
+.hero .scroll-cue{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:var(--cream-dim);
+}
+.hero .scroll-cue:hover{color:var(--cream)}
+
+/* ── ПРАВАЯ ЧАСТЬ: ЗАРЕЗЕРВИРОВАННОЕ МЕСТО ПОД ИЗОБРАЖЕНИЕ ── */
+.hero-art{position:relative;align-self:stretch;min-height:420px}
+.hero-art img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:center;
+}
+
+/* ============================================================
+   ЭКРАН 2 — КАРТА (пудровый фон, блобы зигзагом, кривой пунктир)
+   ============================================================ */
+.plan{background:var(--blush);color:var(--wine);padding:96px 0 70px;position:relative}
+.quote{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;max-width:760px}
+.quote-mark{
+  font-family:var(--serif);font-size:clamp(70px,9vw,110px);line-height:.9;
+  color:var(--rose-mark);transform:translateY(6px);user-select:none;
+}
+.quote h2{
+  font-family:var(--serif);font-weight:600;color:var(--wine);
+  font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;
+}
+.quote-sub{margin-top:14px;font-size:14px;color:var(--muted-light)}
+
+.map-track{position:relative;margin-top:70px;display:grid;row-gap:130px;padding:16px 0 30px}
+
+/* изогнутая пунктирная линия: трек + «рисующийся» прогресс через маску */
+.route{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.route-track{stroke:rgba(111,38,56,.25);stroke-width:5;stroke-dasharray:12 16;stroke-linecap:round;fill:none}
+.route-draw{stroke:var(--wine);stroke-width:5;stroke-dasharray:12 16;stroke-linecap:round;fill:none}
+
+.station{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;column-gap:60px;align-items:center}
+.station--a .station-photo{grid-column:1;grid-row:1;justify-self:start;margin-left:6%}
+.station--a .station-card{grid-column:2;grid-row:1;justify-self:start;text-align:left}
+.station--b .station-photo{grid-column:2;grid-row:1;justify-self:end;margin-right:6%}
+.station--b .station-card{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+
+/* «неровные» кружки — органические блобы, как на скетче */
+.station-photo{
+  width:var(--blob);height:var(--blob);position:relative;overflow:hidden;
+  border:2px solid rgba(111,38,56,.5);
+  background:linear-gradient(145deg,#e8cfc9,#efd9d2);
+  box-shadow:0 16px 40px rgba(111,38,56,.18);
+  transition:box-shadow .45s,border-color .45s,transform .45s;
+}
+.station:nth-of-type(1) .station-photo{border-radius:46% 54% 52% 48% / 52% 46% 54% 48%;transform:rotate(-3deg)}
+.station:nth-of-type(2) .station-photo{border-radius:54% 46% 45% 55% / 48% 54% 46% 52%;transform:rotate(2.5deg)}
+.station:nth-of-type(3) .station-photo{border-radius:48% 52% 55% 45% / 54% 48% 52% 46%;transform:rotate(-2deg)}
+.station-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.station-photo:hover img{transform:scale(1.07)}
+.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:58px}
+.station-photo.img-missing img{display:none}
+.station.active .station-photo{
+  border-color:var(--wine);
+  box-shadow:0 16px 40px rgba(111,38,56,.22),0 0 0 6px rgba(111,38,56,.12);
+}
+.station-card{max-width:380px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.station--b .chips{justify-content:flex-end}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;
+  border:1px solid rgba(111,38,56,.35);border-radius:999px;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);
+  transition:background .4s,color .4s,border-color .4s;
+}
+.chip--time{background:var(--wine);color:var(--blush);border-color:var(--wine)}
+.station.done .station-num{background:rgba(111,38,56,.1)}
+.station.done .station-num::after{content:' ✓'}
+.station-card h3{
+  font-family:var(--serif);font-weight:600;color:var(--wine);
+  font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.25;margin-bottom:10px;
+  transition:color .4s;
+}
+.station--long h3{font-size:clamp(1.2rem,2.2vw,1.55rem)}
+.station.active h3{color:var(--wine-soft)}
+.station-card p{color:var(--muted-light);font-size:15px}
+.plan .scroll-cue{margin-top:70px;color:var(--wine)}
+
+/* SVG-сцена «фильм» */
+.movie-svg{position:absolute;inset:0;width:100%;height:100%}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+.screen{animation:screenGlow 5s ease-in-out infinite}
+@keyframes screenGlow{0%,100%{opacity:1}50%{opacity:.85}}
+.steam{animation:steam 3.2s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-10px)}}
+
+/* ============================================================
+   КОТЫ — идут по изогнутой линии синхронно со скроллом
+   ============================================================ */
+.cat{
+  position:absolute;left:0;top:0;z-index:6;width:var(--cat-w);height:calc(var(--cat-w)*1.25);
+  cursor:pointer;transform-origin:50% 100%;will-change:transform;
+  filter:drop-shadow(0 10px 16px rgba(90,30,46,.3));
+}
+.cat-inner{position:relative;width:100%;height:100%;transition:transform .3s}
+.cat:hover .cat-inner{transform:scale(1.12)}
+.map-track.walking .cat-inner{animation:bob .46s ease-in-out infinite}
+.map-track.walking .cat-her .cat-inner{animation-delay:.23s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-5px) rotate(1.4deg)}}
+.cat svg{width:100%;height:100%;display:block;overflow:visible}
+.tail{transform-box:view-box;transform-origin:92px 118px;animation:sway 2.6s ease-in-out infinite}
+.cat-her .tail{transform-origin:30px 120px;animation-delay:-1.3s}
+@keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(14deg)}}
+.face-fallback{opacity:0;transition:opacity .3s}
+.cat.no-photo .face-fallback{opacity:1}
+.cat.no-photo .cat-face{display:none}
+
+/* ── ВЫРЕЗКА ЛИЦ ИЗ СЕЛФИ ──
+   --fx/--fy — доля центра лица по ширине/высоте фото (0..1),
+   --zoom — масштаб. Если лица съехали — подстрой эти три числа. */
+.cat-him{--fx:.365;--fy:.539;--zoom:3.7}
+.cat-her{--fx:.677;--fy:.562;--zoom:2.7}
+.cat-face{
+  position:absolute;left:28.33%;top:13.33%;width:43.33%;height:34.67%;
+  border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%);
+  box-shadow:0 0 0 2px rgba(111,38,56,.18), inset 0 0 0 2px rgba(0,0,0,.12);
+  background:#3a2a22;
+}
+.cat-face img{
+  position:absolute;max-width:none;
+  width:calc(var(--zoom)*100%);
+  left:calc(50% - var(--fx)*var(--zoom)*100%);
+  /* 133.333% = высота/ширина фото (1280/960) */
+  top:calc(50% - var(--fy)*var(--zoom)*133.333%);
+}
+.cats-heart{
+  position:absolute;left:50%;top:-24px;transform:translateX(-50%);
+  font-size:15px;color:var(--rose);text-shadow:0 0 12px rgba(201,106,126,.5);
+  animation:pulse 1.6s ease-in-out infinite;pointer-events:none;
+}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.3)}}
+.meow{
+  position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:var(--wine);color:var(--cream);font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:10px;white-space:nowrap;pointer-events:none;
+  animation:meowPop 1.1s ease forwards;
+}
+.meow::after{content:'';position:absolute;top:100%;left:50%;margin-left:-4px;
+  border:4px solid transparent;border-top-color:var(--wine)}
+@keyframes meowPop{
+  0%{opacity:0;transform:translate(-50%,6px) scale(.7)}
+  20%{opacity:1;transform:translate(-50%,0) scale(1)}
+  80%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-8px)}
+}
+
+/* ============================================================
+   ЭКРАН 3 — ПОЖЕЛАНИЯ (кремовый фон, бордовые акценты)
+   ============================================================ */
+.wishes{
+  background:var(--paper);color:var(--wine);position:relative;
+  min-height:100svh;display:grid;place-items:center;
+  padding:96px 22px 130px;
+}
+.wishes-inner{max-width:680px;width:100%;text-align:center}
+.wishes .overline{color:var(--wine);opacity:.8}
+.wishes-title{
+  display:block;font-family:var(--serif);font-weight:600;color:var(--wine);
+  font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:16px 0 12px;
+}
+.wishes-hint{color:var(--muted-light);font-size:14px;margin-bottom:28px}
+textarea{
+  width:100%;min-height:140px;resize:vertical;font:inherit;font-size:16px;
+  line-height:1.6;color:var(--wine);text-align:left;
+  background:#fff9f2;border:1.5px solid rgba(111,38,56,.35);border-radius:16px;
+  padding:16px 18px;transition:border-color .3s,box-shadow .3s;
+}
+textarea::placeholder{color:var(--muted-light);opacity:.8}
+textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 4px rgba(111,38,56,.1)}
+textarea.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
+.save-note{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:var(--muted-light);margin-top:12px}
+#saveState{color:var(--wine-soft)}
+.btn-mail{
+  margin-top:26px;background:var(--wine);color:var(--cream);
+  border:none;border-radius:999px;padding:16px 36px;
+  font-size:15px;font-weight:600;letter-spacing:.02em;cursor:pointer;
+  box-shadow:0 12px 30px rgba(111,38,56,.28);
+  transition:transform .25s,box-shadow .25s,background .3s;
+}
+.btn-mail:hover{transform:translateY(-2px);background:var(--wine-soft);box-shadow:0 16px 40px rgba(111,38,56,.36)}
+.btn-mail:active{transform:scale(.97)}
+.wishes .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--wine)}
+
+/* ============================================================
+   ЭКРАН 4 — ОТВЕТ (бордо, как первый экран)
+   ============================================================ */
+.answer{
+  background:
+    radial-gradient(120% 90% at 30% 10%, #7a2c40 0%, var(--wine) 55%, var(--wine-deep) 100%);
+  color:var(--cream);text-align:center;
+  min-height:92svh;display:grid;place-items:center;padding:96px 22px;
+}
+.answer .overline{color:var(--cream);opacity:.85}
+.answer h2{
+  font-family:var(--serif);font-weight:600;color:var(--cream);
+  font-size:clamp(2.4rem,6vw,4rem);line-height:1.12;margin:16px 0 14px;
+}
+.answer-sub{color:var(--cream-dim);font-size:15px}
+.answers{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.btn{
+  font-size:16px;font-weight:600;letter-spacing:.02em;
+  padding:16px 38px;border-radius:999px;cursor:pointer;border:1px solid transparent;
+  transition:transform .25s,box-shadow .25s,background .35s,color .35s,border-color .35s;
+}
+.btn:active{transform:scale(.96)}
+.btn-yes{background:var(--cream);color:var(--wine);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.btn-yes:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(0,0,0,.36),0 0 24px rgba(244,233,218,.2)}
+.btn-no{background:transparent;border-color:rgba(244,233,218,.45);color:var(--cream)}
+.btn-no:hover{border-color:var(--cream)}
+.btn-no.converted{
+  background:#f3d9c9;border-color:#f3d9c9;color:var(--wine);
+  animation:wiggle .5s ease;
+}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg) scale(1.04)}60%{transform:rotate(2deg) scale(1.03)}}
+.pulse-hint{animation:hintPulse 1.8s ease-out infinite}
+@keyframes hintPulse{0%{box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 0 rgba(244,233,218,.5)}
+  100%{box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 16px rgba(244,233,218,0)}}
+
+/* ============================================================
+   МОДАЛКА + КОНФЕТТИ (кремовая карточка в новой гамме)
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+  visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;
+}
+.modal.open{visibility:visible;opacity:1}
+.modal-backdrop{position:absolute;inset:0;background:rgba(43,12,20,.8);backdrop-filter:blur(8px)}
+.modal-card{
+  position:relative;z-index:2;width:100%;max-width:560px;text-align:center;
+  background:var(--paper);color:var(--wine);
+  border:1px solid rgba(111,38,56,.25);border-radius:26px;
+  padding:clamp(32px,6vw,56px) clamp(22px,5vw,48px);
+  box-shadow:0 40px 120px rgba(0,0,0,.55);
+  transform:translateY(24px) scale(.94);
+  transition:transform .45s cubic-bezier(.2,.9,.25,1.2);
+}
+.modal.open .modal-card{transform:none}
+.modal-deco{color:var(--rose);font-size:22px;display:inline-block;animation:decoPulse 1.6s ease-in-out infinite}
+@keyframes decoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.modal-title{
+  font-family:var(--serif);font-weight:700;color:var(--wine);
+  font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:12px 0 14px;
+}
+.modal-sub{color:var(--muted-light);font-size:15px}
+.modal-wishes{
+  display:none;margin-top:20px;padding:14px 18px;text-align:left;
+  border:1px dashed rgba(111,38,56,.45);border-radius:14px;
+  font-size:14px;color:var(--wine);
+}
+.modal-wishes b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine-soft);margin-bottom:6px}
+.modal-sign{margin-top:22px;font-size:13px;letter-spacing:.4em;color:var(--muted-light)}
+.modal-btn{margin-top:26px;padding:13px 30px;font-size:15px;background:var(--wine);color:var(--cream);box-shadow:0 12px 30px rgba(111,38,56,.3)}
+.modal-btn:hover{transform:translateY(-2px);background:var(--wine-soft)}
+.modal-close{
+  position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;
+  background:transparent;border:1px solid rgba(111,38,56,.35);color:var(--wine);
+  font-size:18px;cursor:pointer;transition:border-color .3s,transform .3s;
+}
+.modal-close:hover{border-color:var(--wine);transform:rotate(90deg)}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.cf{position:absolute;top:-6%;left:var(--x);font-size:var(--s);opacity:0;
+  animation:fall var(--t) linear var(--d) forwards}
+@keyframes fall{
+  0%{opacity:0;transform:translateY(0) translateX(0) rotate(0deg)}
+  8%{opacity:1}
+  50%{transform:translateY(55vh) translateX(var(--sw)) rotate(calc(var(--r)/2))}
+  100%{opacity:0;transform:translateY(112vh) translateX(0) rotate(var(--r))}
+}
+
+/* ============================================================
+   ФУТЕР (продолжение бордо)
+   ============================================================ */
+footer{
+  background:var(--wine-deep);color:var(--cream);
+  border-top:1px solid rgba(244,233,218,.16);
+  padding:56px 22px 44px;text-align:center;
+}
+.foot-heart{color:var(--rose);font-size:18px;display:inline-block;animation:decoPulse 2s ease-in-out infinite}
+.foot-name{font-family:var(--serif);font-size:20px;letter-spacing:.35em;margin:14px 0 8px}
+.foot-date{font-size:13px;color:var(--cream-dim)}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width:900px){
+  :root{--blob:200px;--cat-w:78px}
+  .station{column-gap:34px}
+  .hero-layout{grid-template-columns:1fr .8fr}
+}
+@media (max-width:720px){
+  :root{--blob:150px;--cat-w:62px}
+  .hero{padding:88px 22px 96px}
+  .hero-layout{grid-template-columns:1fr;gap:24px}
+  .hero-art{display:none;min-height:0}
+  .hero-art:has(img){display:block;height:300px;order:2}
+  .hero-sign{position:static;margin-top:30px;animation-delay:.8s}
+  .hero .scroll-cue{bottom:18px}
+  .plan{padding:72px 0 60px}
+  .quote{gap:16px}
+  .map-track{row-gap:90px;margin-top:52px}
+  .station{display:flex;flex-direction:column;gap:18px}
+  .station--a{align-items:flex-start}
+  .station--b{align-items:flex-end}
+  .station--a .station-photo,.station--b .station-photo{margin:0}
+  .station--a .station-card,.station--b .station-card{justify-self:auto;text-align:left;max-width:none}
+  .station--b .chips{justify-content:flex-start}
+  .photo-fallback{font-size:38px}
+  .answers .btn{width:100%;max-width:340px}
+  .wishes{padding:80px 22px 120px}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+  .hero-inner>*,.hero-sign{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ ЭКРАН 1 · ХЕДЕР ═══════════════ -->
+<header class="hero" id="top">
+  <div class="hero-layout">
+    <div class="hero-inner">
+      <p class="overline">приглашение на свидание</p>
+      <h1 class="hero-title"><span>Яна,</span><span>пойдем на</span><span>свидание.</span></h1>
+      <p class="hero-sub">Оставим этот вечер друг для друга.</p>
+      <!-- дату и время меняй здесь -->
+      <p class="hero-date">31 декабря&nbsp;&nbsp;·&nbsp;&nbsp;15:00</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ВСТАВЬ КАРТИНКУ СЮДА (правая часть первого экрана).
+         Раскомментируй тег <img> и укажи свой файл, например:
+         <img src="hero-image.png" alt="">
+         Место уже зарезервировано в вёрстке.
+         ═══════════════════════════════════════════════════════ -->
+    <div class="hero-art" aria-hidden="true">
+      <!-- <img src="hero-image.png" alt=""> -->
+    </div>
+  </div>
+
+  <p class="hero-sign">костян</p>
+
+  <a class="scroll-cue" href="#plan">смотри план вечера
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 9l8 8 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</header>
+
+<main>
+<!-- ═══════════════ ЭКРАН 2 · КАРТА ═══════════════ -->
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="quote reveal">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <div>
+        <h2>На двоих<br>вкуснее.</h2>
+        <p class="quote-sub">три остановки до счастья — листай, кот и кошка покажут дорогу</p>
+      </div>
+    </div>
+
+    <div class="map-track" id="mapTrack">
+      <!-- изогнутая пунктирная линия (строится в JS по центрам блобов) -->
+      <svg class="route" id="routeSvg" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <mask id="routeMask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="4000" height="6000">
+            <path id="maskPath" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          </mask>
+        </defs>
+        <path id="routeTrack" class="route-track"/>
+        <path id="routeDraw" class="route-draw" mask="url(#routeMask)"/>
+      </svg>
+
+      <!-- КОТ (костян) -->
+      <div class="cat cat-him" id="catHim" role="button" tabindex="0" title="это костян" aria-label="Кот Костян — нажми, чтобы погладить">
+        <span class="cats-heart" aria-hidden="true">♥</span>
+        <div class="cat-inner">
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <path class="tail" d="M90 120 C 116 114, 120 88, 103 82" fill="none" stroke="#5b2434" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="60" cy="113" rx="30" ry="27" fill="#5b2434"/>
+            <ellipse cx="60" cy="119" rx="16" ry="18" fill="#f4e9da"/>
+            <ellipse cx="47" cy="139" rx="9" ry="6" fill="#f4e9da"/>
+            <ellipse cx="73" cy="139" rx="9" ry="6" fill="#f4e9da"/>
+            <path d="M33 31 L24 3 L53 15 Z" fill="#5b2434"/>
+            <path d="M87 31 L96 3 L67 15 Z" fill="#5b2434"/>
+            <path d="M35 26 L30 10 L46 17 Z" fill="#b98a8f"/>
+            <path d="M85 26 L90 10 L74 17 Z" fill="#b98a8f"/>
+            <circle cx="60" cy="46" r="32" fill="#5b2434"/>
+            <g class="face-fallback">
+              <ellipse cx="60" cy="54" rx="15" ry="11" fill="#f4e9da"/>
+              <circle cx="49" cy="41" r="3.4" fill="#1c1a18"/>
+              <circle cx="71" cy="41" r="3.4" fill="#1c1a18"/>
+              <path d="M56 50 L64 50 L60 55 Z" fill="#b98a8f"/>
+              <path d="M60 55 Q 56 60 51 58 M60 55 Q 64 60 69 58" stroke="#1c1a18" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <circle cx="42" cy="50" r="4" fill="#b98a8f" opacity=".45"/>
+              <circle cx="78" cy="50" r="4" fill="#b98a8f" opacity=".45"/>
+            </g>
+            <g stroke="#f4e9da" stroke-width="1.4" opacity=".55" stroke-linecap="round">
+              <path d="M16 42 H32"/><path d="M17 49 H32"/><path d="M18 56 H32"/>
+              <path d="M88 42 H104"/><path d="M88 49 H103"/><path d="M88 56 H102"/>
+            </g>
+            <g>
+              <path d="M60 85 L45 77 L45 93 Z" fill="#c96a7e"/>
+              <path d="M60 85 L75 77 L75 93 Z" fill="#c96a7e"/>
+              <circle cx="60" cy="85" r="4.5" fill="#f4e9da"/>
+            </g>
+          </svg>
+          <div class="cat-face">
+            <img src="photo-couple.jpg" alt="" onerror="this.closest('.cat').classList.add('no-photo')">
+          </div>
+        </div>
+      </div>
+
+      <!-- КОШКА (яна) -->
+      <div class="cat cat-her" id="catHer" role="button" tabindex="0" title="это яна" aria-label="Кошка Яна — нажми, чтобы погладить">
+        <div class="cat-inner">
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <path class="tail" d="M30 120 C 4 114, 0 88, 17 82" fill="none" stroke="#cf9a62" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="60" cy="113" rx="30" ry="27" fill="#cf9a62"/>
+            <ellipse cx="60" cy="119" rx="16" ry="18" fill="#f4e9da"/>
+            <path d="M60 114 c -3,-6 -10,-4 -10,2 c 0,5 7,8 10,10 c 3,-2 10,-5 10,-10 c 0,-6 -7,-8 -10,-2 Z" fill="#c96a7e"/>
+            <ellipse cx="47" cy="139" rx="9" ry="6" fill="#f4e9da"/>
+            <ellipse cx="73" cy="139" rx="9" ry="6" fill="#f4e9da"/>
+            <path d="M33 31 L24 3 L53 15 Z" fill="#cf9a62"/>
+            <path d="M87 31 L96 3 L67 15 Z" fill="#cf9a62"/>
+            <path d="M35 26 L30 10 L46 17 Z" fill="#e8b7c0"/>
+            <path d="M85 26 L90 10 L74 17 Z" fill="#e8b7c0"/>
+            <circle cx="60" cy="46" r="32" fill="#cf9a62"/>
+            <g class="face-fallback">
+              <ellipse cx="60" cy="54" rx="15" ry="11" fill="#f4e9da"/>
+              <circle cx="49" cy="41" r="3.4" fill="#1c1a18"/>
+              <circle cx="71" cy="41" r="3.4" fill="#1c1a18"/>
+              <path d="M56 50 L64 50 L60 55 Z" fill="#a86a52"/>
+              <path d="M60 55 Q 56 60 51 58 M60 55 Q 64 60 69 58" stroke="#1c1a18" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <circle cx="42" cy="50" r="4" fill="#e8b7c0" opacity=".6"/>
+              <circle cx="78" cy="50" r="4" fill="#e8b7c0" opacity=".6"/>
+            </g>
+            <g stroke="#6f2638" stroke-width="1.4" opacity=".35" stroke-linecap="round">
+              <path d="M16 42 H32"/><path d="M17 49 H32"/><path d="M18 56 H32"/>
+              <path d="M88 42 H104"/><path d="M88 49 H103"/><path d="M88 56 H102"/>
+            </g>
+            <g>
+              <path d="M88 12 L74 5 L76 19 Z" fill="#c96a7e"/>
+              <path d="M88 12 L100 4 L102 18 Z" fill="#c96a7e"/>
+              <circle cx="88" cy="12" r="4" fill="#f4e9da"/>
+            </g>
+          </svg>
+          <div class="cat-face">
+            <img src="photo-couple.jpg" alt="" onerror="this.closest('.cat').classList.add('no-photo')">
+          </div>
+        </div>
+      </div>
+
+      <!-- СТАНЦИЯ 1: РЕСТОРАН (лево-верх, как на скетче) -->
+      <article class="station station--a reveal">
+        <div class="station-photo">
+          <span class="photo-fallback" aria-hidden="true">🍷</span>
+          <img src="photo-restaurant.jpg" alt="Интерьер ресторана Bourgeois Bohemians"
+               onerror="this.parentElement.classList.add('img-missing');this.remove()">
+        </div>
+        <div class="station-card">
+          <div class="chips">
+            <span class="chip station-num">шаг 01</span>
+            <span class="chip chip--time">15:00 – 17:00</span>
+          </div>
+          <h3>Ресторан Bourgeois Bohemians</h3>
+          <p>Начнём с ужина при свечах: тёплый свет, бокал чего-нибудь игристого и ты напротив.</p>
+        </div>
+      </article>
+
+      <!-- СТАНЦИЯ 2: МАСТЕР-КЛАСС (право-середина) -->
+      <article class="station station--b reveal" style="--d:.05s">
+        <div class="station-photo">
+          <span class="photo-fallback" aria-hidden="true">🎨</span>
+          <img src="photo-art.jpg" alt="Мастер-класс по рисованию: мольберты и краски"
+               onerror="this.parentElement.classList.add('img-missing');this.remove()">
+        </div>
+        <div class="station-card">
+          <div class="chips"><span class="chip station-num">шаг 02</span></div>
+          <h3>Мастер-класс по рисованию</h3>
+          <p>Два холста, краски и немного магии — посмотрим, кто романтичнее рисует закат.</p>
+        </div>
+      </article>
+
+      <!-- СТАНЦИЯ 3: ФИЛЬМ (лево-низ, встроенная SVG-сцена) -->
+      <article class="station station--a station--long reveal" style="--d:.05s">
+        <div class="station-photo">
+          <svg class="movie-svg" viewBox="0 0 400 400" role="img" aria-label="Пара уютно смотрит новогодний фильм">
+            <defs>
+              <radialGradient id="roomGlow" cx="50%" cy="38%" r="75%">
+                <stop offset="0%" stop-color="#4a3020"/><stop offset="55%" stop-color="#2a1c15"/><stop offset="100%" stop-color="#191009"/>
+              </radialGradient>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dfeaf2"/><stop offset="60%" stop-color="#f2ddbd"/><stop offset="100%" stop-color="#e8b98a"/>
+              </linearGradient>
+              <radialGradient id="tvGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(242,214,160,.55)"/><stop offset="100%" stop-color="rgba(242,214,160,0)"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#roomGlow)"/>
+            <path d="M-10 52 Q 200 108 410 46" stroke="#5a4632" stroke-width="3" fill="none"/>
+            <g>
+              <circle class="twinkle" cx="40" cy="66" r="5" fill="#e6c188"/>
+              <circle class="twinkle" style="animation-delay:.4s" cx="90" cy="80" r="5" fill="#e0788f"/>
+              <circle class="twinkle" style="animation-delay:.8s" cx="140" cy="90" r="5" fill="#9fc4a8"/>
+              <circle class="twinkle" style="animation-delay:1.2s" cx="200" cy="95" r="5" fill="#e6c188"/>
+              <circle class="twinkle" style="animation-delay:.6s" cx="260" cy="88" r="5" fill="#e0788f"/>
+              <circle class="twinkle" style="animation-delay:1.6s" cx="310" cy="76" r="5" fill="#9fc4a8"/>
+              <circle class="twinkle" style="animation-delay:.2s" cx="360" cy="62" r="5" fill="#e6c188"/>
+            </g>
+            <ellipse cx="200" cy="150" rx="150" ry="95" fill="url(#tvGlow)"/>
+            <rect x="118" y="92" width="164" height="100" rx="10" fill="#0d0a08"/>
+            <rect class="screen" x="126" y="100" width="148" height="84" rx="5" fill="url(#screenGrad)"/>
+            <path d="M126 168 Q 170 150 200 164 T 274 160 L 274 184 L 126 184 Z" fill="#f7f3ea" opacity=".9"/>
+            <path d="M232 162 l10 -22 l10 22 Z" fill="#3f5c4c"/>
+            <circle cx="150" cy="115" r="7" fill="#ffffff" opacity=".85"/>
+            <circle cx="170" cy="130" r="2" fill="#fff" opacity=".8"/>
+            <circle cx="210" cy="120" r="2" fill="#fff" opacity=".8"/>
+            <circle cx="248" cy="132" r="2" fill="#fff" opacity=".8"/>
+            <rect x="186" y="192" width="28" height="10" fill="#0d0a08"/>
+            <rect x="150" y="202" width="100" height="8" rx="4" fill="#241a14"/>
+            <g>
+              <path d="M318 128 L352 190 L284 190 Z" fill="#2f4a3c"/>
+              <path d="M318 156 L360 226 L276 226 Z" fill="#2a4236"/>
+              <path d="M318 188 L368 262 L268 262 Z" fill="#243a30"/>
+              <rect x="310" y="262" width="16" height="16" fill="#3a2a1e"/>
+              <path d="M318 112 l4 8 8 1 -6 6 2 9 -8 -5 -8 5 2 -9 -6 -6 8 -1 Z" fill="#e6c188"/>
+              <circle class="twinkle" cx="306" cy="176" r="3.5" fill="#e6c188"/>
+              <circle class="twinkle" style="animation-delay:.5s" cx="330" cy="182" r="3.5" fill="#e0788f"/>
+              <circle class="twinkle" style="animation-delay:1s" cx="300" cy="214" r="3.5" fill="#e6c188"/>
+              <circle class="twinkle" style="animation-delay:1.5s" cx="340" cy="220" r="3.5" fill="#e0788f"/>
+              <circle class="twinkle" style="animation-delay:.8s" cx="296" cy="246" r="3.5" fill="#e6c188"/>
+              <circle class="twinkle" style="animation-delay:1.9s" cx="326" cy="250" r="3.5" fill="#e0788f"/>
+            </g>
+            <rect x="330" y="266" width="20" height="16" rx="2" fill="#7c2d3e"/>
+            <rect x="338" y="266" width="4" height="16" fill="#e6c188"/>
+            <rect x="352" y="272" width="16" height="12" rx="2" fill="#c9974d"/>
+            <rect x="86" y="252" width="228" height="92" rx="26" fill="#6e2f3c"/>
+            <circle cx="96" cy="286" r="22" fill="#7a3543"/>
+            <circle cx="304" cy="286" r="22" fill="#7a3543"/>
+            <path d="M132 262 Q 163 236 194 262 L 194 272 L 132 272 Z" fill="#3f5c4c"/>
+            <circle cx="163" cy="228" r="23" fill="#33291f"/>
+            <path d="M143 220 Q 163 204 183 220" stroke="#4a3b2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g transform="rotate(-10 224 234)">
+              <path d="M202 232 Q 200 200 224 198 Q 248 200 246 232 L 250 262 Q 224 272 198 262 Z" fill="#c9803f"/>
+              <circle cx="224" cy="230" r="20" fill="#c9803f"/>
+              <path d="M208 214 Q 224 202 240 214" stroke="#e0a468" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </g>
+            <path d="M120 262 Q 200 250 280 262 L 284 322 Q 200 336 116 322 Z" fill="#e2d3ba"/>
+            <g stroke="#cbb894" stroke-width="3" fill="none" opacity=".8">
+              <path d="M140 262 Q 138 292 142 324"/><path d="M170 258 Q 168 290 172 328"/>
+              <path d="M200 256 Q 198 290 202 330"/><path d="M230 258 Q 228 290 232 328"/>
+              <path d="M260 262 Q 258 292 262 324"/>
+            </g>
+            <ellipse cx="200" cy="352" rx="70" ry="16" fill="#3a2a1e"/>
+            <g>
+              <rect x="168" y="326" width="22" height="20" rx="4" fill="#a4485c"/>
+              <ellipse cx="179" cy="328" rx="9" ry="3" fill="#5a3a26"/>
+              <path class="steam" d="M179 318 q -4 -8 0 -14 q 4 -6 0 -12" stroke="#efe3d0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+              <rect x="212" y="328" width="22" height="20" rx="4" fill="#3f5c4c"/>
+              <ellipse cx="223" cy="330" rx="9" ry="3" fill="#5a3a26"/>
+              <path class="steam" style="animation-delay:1.6s" d="M223 320 q 4 -8 0 -14 q -4 -6 0 -12" stroke="#efe3d0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+              <circle cx="252" cy="344" r="8" fill="#d98a4b"/>
+              <circle cx="265" cy="348" r="7" fill="#d98a4b"/>
+              <path d="M252 336 q 3 -4 6 -2" stroke="#3f5c4c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <circle class="twinkle" style="animation-delay:.7s" cx="90" cy="150" r="2" fill="#efe3d0" opacity=".5"/>
+            <circle class="twinkle" style="animation-delay:1.4s" cx="70" cy="220" r="2" fill="#efe3d0" opacity=".5"/>
+            <circle class="twinkle" style="animation-delay:2s" cx="350" cy="300" r="2" fill="#efe3d0" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="station-card">
+          <div class="chips">
+            <span class="chip station-num">шаг 03</span>
+            <span class="chip">🎄 новогоднее настроение</span>
+          </div>
+          <h3>В конце едем ко мне на просмотр новогоднего фильма</h3>
+          <p>Плед, мандарины, гирлянды и ты рядом. Идеальная финальная точка маршрута.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- стрелка на третий экран -->
+    <a class="scroll-cue" href="#wishes">может какие-нибудь пожелания?
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 9l8 8 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════ ЭКРАН 3 · ПОЖЕЛАНИЯ ═══════════════ -->
+<section class="wishes" id="wishes">
+  <div class="wishes-inner reveal">
+    <p class="overline">детали вечера</p>
+    <label class="wishes-title" for="wishesInput">Ваши пожелания к вечеру</label>
+    <p class="wishes-hint">Пиши смело: поле живёт только в твоём браузере. А если хочешь — отправь мне пожелание письмом.</p>
+    <textarea id="wishesInput" maxlength="600"
+      placeholder="например: хочу глинтвейн, плед и чтобы ты держал меня за руку…"></textarea>
+    <p class="save-note">✍️ <span id="saveState">автосохранение включено</span></p>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ПОЧТА ДЛЯ ПОЖЕЛАНИЙ. Впиши свой адрес в value ниже.
+         Поле скрыто (type="hidden") и нигде внешне не отображается.
+         ═══════════════════════════════════════════════════════ -->
+    <input type="hidden" id="hostEmail" value="">
+
+    <button type="button" class="btn-mail" id="btnMail">Отправить пожелание на почту →</button>
+  </div>
+
+  <!-- стрелка на четвёртый экран -->
+  <a class="scroll-cue" href="#answer">Встретимся?
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 9l8 8 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ═══════════════ ЭКРАН 4 · ОТВЕТ ═══════════════ -->
+<section class="answer" id="answer">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="overline">время для нас</p>
+      <h2>Встретимся?</h2>
+      <p class="answer-sub" id="answerSub">выбор очевиден, но я честно оставил обе кнопки</p>
+    </div>
+    <div class="answers reveal" style="--d:.1s" aria-live="polite">
+      <button type="button" class="btn btn-yes" id="btnYes">Я согласна</button>
+      <button type="button" class="btn btn-no" id="btnNo">Я не согласна</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════════════ ФУТЕР ═══════════════ -->
+<footer class="reveal">
+  <span class="foot-heart" aria-hidden="true">♥</span>
+  <p class="foot-name">Костян</p>
+  <!-- дату меняй и здесь -->
+  <p class="foot-date">31 декабря 2026 · сделано с любовью и двумя котами</p>
+</footer>
+
+<!-- ═══════════════ МОДАЛКА ═══════════════ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="modal-card" id="modalCard" tabindex="-1">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <span class="modal-deco" aria-hidden="true">♥</span>
+    <h2 class="modal-title" id="modalTitle">Ураааа, ты согласна</h2>
+    <p class="modal-sub">Кот и кошка уже греют плед и спорят, какой фильм смотреть.</p>
+    <div class="modal-wishes" id="modalWishes"><b>Твои пожелания приняты:</b><span id="modalWishesText"></span></div>
+    <p class="modal-sign">— костян</p>
+    <button type="button" class="btn modal-btn" id="modalOk">ждать не дождусь ✨</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Плавные появления ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- Карта: кривая линия + коты по скроллу ---------- */
+  var track   = $('#mapTrack'),
+      svg     = $('#routeSvg'),
+      pathT   = $('#routeTrack'),
+      pathD   = $('#routeDraw'),
+      pathM   = $('#maskPath'),
+      catHim  = $('#catHim'),
+      catHer  = $('#catHer'),
+      photos  = Array.prototype.slice.call(document.querySelectorAll('.station-photo')),
+      stations= Array.prototype.slice.call(document.querySelectorAll('.station'));
+  var centers = [], L = 0, spanY = 1, catW = 92, catH = 115;
+
+  function measure(){
+    var tr = track.getBoundingClientRect();
+    var w = track.clientWidth, h = track.clientHeight;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    centers = photos.map(function(p){
+      var r = p.getBoundingClientRect();
+      return { x: r.left - tr.left + r.width/2, y: r.top - tr.top + r.height/2 };
+    });
+    if(centers.length < 3) return;
+    var a = centers[0], b = centers[1], c = centers[2];
+    /* S-образная кривая: выходит из блоба вертикально, входит вертикально */
+    var d = 'M '+a.x+' '+a.y+
+      ' C '+a.x+' '+(a.y+(b.y-a.y)*.5)+', '+b.x+' '+(b.y-(b.y-a.y)*.5)+', '+b.x+' '+b.y+
+      ' C '+b.x+' '+(b.y+(c.y-b.y)*.5)+', '+c.x+' '+(c.y-(c.y-b.y)*.5)+', '+c.x+' '+c.y;
+    pathT.setAttribute('d', d);
+    pathD.setAttribute('d', d);
+    pathM.setAttribute('d', d);
+    L = pathT.getTotalLength();
+    pathM.setAttribute('stroke-dasharray', L);
+    pathM.setAttribute('stroke-dashoffset', L);
+    spanY = Math.max(1, c.y - a.y);
+    catW = catHim.offsetWidth; catH = catHim.offsetHeight;
+  }
+
+  function placeCat(el, len, side){
+    var pt = pathT.getPointAtLength(len);
+    var p1 = pathT.getPointAtLength(Math.max(0, len-4));
+    var p2 = pathT.getPointAtLength(Math.min(L, len+4));
+    var dx = p2.x-p1.x, dy = p2.y-p1.y;
+    var m = Math.sqrt(dx*dx+dy*dy) || 1;
+    var nx = -dy/m, ny = dx/m;           /* нормаль к пути — коты идут рядом */
+    var x = pt.x + nx*16*side, y = pt.y + ny*16*side;
+    el.style.transform = 'translate3d('+(x-catW/2)+'px,'+(y-catH+6)+'px,0)';
+    return pt;
+  }
+
+  var cur = 0;
+  function frame(){
+    if(L > 0){
+      var tr = track.getBoundingClientRect();
+      var focus = window.innerHeight * 0.55;
+      var target = Math.min(1, Math.max(0, (focus - tr.top - centers[0].y) / spanY));
+      cur += (target - cur) * (RM ? 1 : 0.13);
+      if(Math.abs(target - cur) < 0.0004) cur = target;
+
+      var len = cur * L;
+      var pt = placeCat(catHim, len, 1);
+      placeCat(catHer, Math.max(0, len - 84), -1);
+      pathM.setAttribute('stroke-dashoffset', L * (1 - cur));
+      track.classList.toggle('walking', Math.abs(target - cur) > 0.0035);
+
+      photos.forEach(function(p,i){
+        var h = p.offsetHeight;
+        stations[i].classList.toggle('active', Math.abs(pt.y - centers[i].y) < h * 0.55);
+        stations[i].classList.toggle('done', pt.y > centers[i].y + h * 0.6);
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+
+  measure();
+  requestAnimationFrame(frame);
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if('ResizeObserver' in window){ new ResizeObserver(measure).observe(track); }
+  document.querySelectorAll('img').forEach(function(img){
+    if(!img.complete) img.addEventListener('load', measure, {once:true});
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  /* ---------- «Погладь кота» ---------- */
+  document.querySelectorAll('.cat').forEach(function(cat){
+    function meow(){
+      if(cat.querySelector('.meow')) return;
+      var b = document.createElement('span');
+      b.className = 'meow';
+      b.textContent = cat.classList.contains('cat-her') ? 'мур ♡' : 'мяу!';
+      cat.appendChild(b);
+      setTimeout(function(){ b.remove(); }, 1150);
+    }
+    cat.addEventListener('click', meow);
+    cat.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); meow(); }
+    });
+  });
+
+  /* ---------- Пожелания: localStorage + отправка на почту ---------- */
+  var KEY = 'date-wishes-yana';
+  var textarea = $('#wishesInput'), saveState = $('#saveState'), saveTimer;
+  try{ textarea.value = localStorage.getItem(KEY) || ''; }catch(e){}
+  textarea.addEventListener('input', function(){
+    clearTimeout(saveTimer);
+    saveState.textContent = 'сохраняю…';
+    saveTimer = setTimeout(function(){
+      try{
+        localStorage.setItem(KEY, textarea.value);
+        saveState.textContent = 'сохранено ✓';
+      }catch(e){ saveState.textContent = 'сохранено (в этой сессии)'; }
+    }, 350);
+  });
+
+  $('#btnMail').addEventListener('click', function(){
+    var text = textarea.value.trim();
+    if(!text){
+      saveState.textContent = 'сначала напиши пару слов 🙂';
+      textarea.classList.remove('shake'); void textarea.offsetWidth;
+      textarea.classList.add('shake');
+      textarea.focus();
+      return;
+    }
+    /* адрес берётся из скрытого поля #hostEmail (заполняется в коде) */
+    var to = ($('#hostEmail').value || '').trim();
+    var subject = encodeURIComponent('Пожелания к вечеру ✨');
+    var body = encodeURIComponent(text + '\n\n— Яна');
+    window.location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + subject + '&body=' + body;
+    saveState.textContent = 'открываю почтовое приложение…';
+  });
+
+  /* ---------- Кнопки ---------- */
+  var yesBtn = $('#btnYes'), noBtn = $('#btnNo'), answerSub = $('#answerSub');
+  var modal = $('#modal'), modalCard = $('#modalCard');
+
+  noBtn.addEventListener('click', function(){
+    if(!noBtn.classList.contains('converted')){
+      noBtn.classList.add('converted');
+      noBtn.textContent = 'Я согласна 🙃';
+      answerSub.textContent = 'какой неожиданный поворот 🙂';
+      yesBtn.classList.add('pulse-hint');
+    }else{
+      openModal();
+    }
+  });
+  yesBtn.addEventListener('click', openModal);
+
+  /* ---------- Модалка + конфетти ---------- */
+  var confettiBox = $('#confetti'), confettiTimer;
+  function confetti(){
+    confettiBox.innerHTML = '';
+    var chars = ['♥','♥','❤','✨','🐾','🤍'];
+    var colors = ['#c96a7e','#e0788f','#f4e9da','#d3a15f','#a4485c'];
+    for(var i = 0; i < 44; i++){
+      var s = document.createElement('span');
+      s.className = 'cf';
+      s.textContent = chars[Math.floor(Math.random()*chars.length)];
+      s.style.color = colors[Math.floor(Math.random()*colors.length)];
+      s.style.setProperty('--x', (Math.random()*100) + '%');
+      s.style.setProperty('--s', (12 + Math.random()*22) + 'px');
+      s.style.setProperty('--t', (2.6 + Math.random()*2.4) + 's');
+      s.style.setProperty('--d', (Math.random()*0.9) + 's');
+      s.style.setProperty('--r', Math.round(Math.random()*520 - 260) + 'deg');
+      s.style.setProperty('--sw', Math.round(Math.random()*120 - 60) + 'px');
+      confettiBox.appendChild(s);
+    }
+    clearTimeout(confettiTimer);
+    confettiTimer = setTimeout(function(){ confettiBox.innerHTML = ''; }, 5600);
+  }
+
+  function openModal(){
+    var w = textarea.value.trim();
+    var box = $('#modalWishes');
+    if(w){ box.style.display = 'block'; $('#modalWishesText').textContent = w; }
+    else{ box.style.display = 'none'; }
+    yesBtn.classList.remove('pulse-hint');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    if(!RM) confetti();
+    modalCard.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    yesBtn.focus();
+  }
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#modalOk').addEventListener('click', closeModal);
+  $('#modalBackdrop').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+</script>
+</body>
+</html>
