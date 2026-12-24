@@ -12,10 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* ============================================================
-   ПАЛИТРА ПО РЕФЕРЕНСАМ
-   бордо (экран 1 и 4) · пудра (экран 2) · крем (экран 3)
-   ============================================================ */
 :root{
   --wine:#6f2638;
   --wine-deep:#5c1f2f;
@@ -65,10 +61,6 @@ button{font:inherit}
 .scroll-cue:hover{opacity:1}
 .scroll-cue svg{animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-
-/* ============================================================
-   ЭКРАН 1 — ХЕДЕР
-   ============================================================ */
 .hero{
   position:relative;min-height:100vh;min-height:100svh;
   display:flex;align-items:center;
@@ -117,10 +109,6 @@ button{font:inherit}
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:contain;object-position:center;
 }
-
-/* ============================================================
-   ЭКРАН 2 — КАРТА
-   ============================================================ */
 .plan{background:var(--blush);color:var(--wine);padding:96px 0 70px;position:relative}
 .quote{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;max-width:760px}
 .quote-mark{
@@ -185,9 +173,6 @@ button{font:inherit}
 .station-card p{color:var(--muted-light);font-size:15px}
 .plan .scroll-cue{margin-top:70px;color:var(--wine)}
 
-/* ============================================================
-   КОТЫ
-   ============================================================ */
 .cat{
   position:absolute;left:0;top:0;z-index:6;width:var(--cat-w);height:calc(var(--cat-w)*1.25);
   cursor:pointer;transform-origin:50% 100%;will-change:transform;
@@ -206,7 +191,6 @@ button{font:inherit}
 .cat.no-photo .face-fallback{opacity:1}
 .cat.no-photo .cat-face{display:none}
 
-/* ── ВЫРЕЗКА ЛИЦ ИЗ СЕЛФИ: --fx/--fy — центр лица (0..1), --zoom — масштаб ── */
 .cat-him{--fx:.365;--fy:.539;--zoom:3.7}
 .cat-her{--fx:.677;--fy:.562;--zoom:2.7}
 .cat-face{
@@ -241,10 +225,6 @@ button{font:inherit}
   80%{opacity:1}
   100%{opacity:0;transform:translate(-50%,-8px)}
 }
-
-/* ============================================================
-   ЭКРАН 3 — ПОЖЕЛАНИЯ
-   ============================================================ */
 .wishes{
   background:var(--paper);color:var(--wine);position:relative;
   min-height:100vh;min-height:100svh;display:grid;place-items:center;
@@ -280,10 +260,6 @@ textarea.shake{animation:shake .4s ease}
 .btn-mail:active{transform:scale(.97)}
 .btn-mail:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:0 8px 20px rgba(111,38,56,.2)}
 .wishes .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--wine)}
-
-/* ============================================================
-   ЭКРАН 4 — ОТВЕТ
-   ============================================================ */
 .answer{
   background:
     radial-gradient(120% 90% at 30% 10%, #7a2c40 0%, var(--wine) 55%, var(--wine-deep) 100%);
@@ -315,10 +291,6 @@ textarea.shake{animation:shake .4s ease}
 .pulse-hint{animation:hintPulse 1.8s ease-out infinite}
 @keyframes hintPulse{0%{box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 0 rgba(244,233,218,.5)}
   100%{box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 16px rgba(244,233,218,0)}}
-
-/* ============================================================
-   МОДАЛКА + КОНФЕТТИ
-   ============================================================ */
 .modal{
   position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
   visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;
@@ -367,10 +339,6 @@ textarea.shake{animation:shake .4s ease}
   50%{transform:translateY(55vh) translateX(var(--sw)) rotate(calc(var(--r)/2))}
   100%{opacity:0;transform:translateY(112vh) translateX(0) rotate(var(--r))}
 }
-
-/* ============================================================
-   ФУТЕР
-   ============================================================ */
 footer{
   background:var(--wine-deep);color:var(--cream);
   border-top:1px solid rgba(244,233,218,.16);
@@ -380,9 +348,6 @@ footer{
 .foot-name{font-family:var(--serif);font-size:20px;letter-spacing:.35em;margin:14px 0 8px}
 .foot-date{font-size:13px;color:var(--cream-dim)}
 
-/* ============================================================
-   АДАПТИВ
-   ============================================================ */
 @media (max-width:900px){
   :root{--blob:200px;--cat-w:78px}
   .station{column-gap:34px}
@@ -391,7 +356,6 @@ footer{
 }
 @media (max-width:720px){
   :root{--blob:150px;--cat-w:56px}
-  /* хедер — колонкой: текст → картинка → подпись → стрелка, без наложений */
   .hero{flex-direction:column;justify-content:center;align-items:stretch;padding:64px 20px 36px}
   .hero-layout{grid-template-columns:1fr;gap:26px}
   .hero-art{display:block;min-height:0;height:min(44vh,320px);order:2}
@@ -404,7 +368,6 @@ footer{
   .station--a{align-items:flex-start}
   .station--b{align-items:flex-end}
   .station--a .station-photo,.station--b .station-photo{margin:0}
-  /* карточки уже — сбоку остаётся «коридор» для линии и котов */
   .station--a .station-card{align-self:flex-start;max-width:calc(100% - 84px);text-align:left}
   .station--b .station-card{align-self:flex-end;max-width:calc(100% - 84px);text-align:left}
   .station--b .chips{justify-content:flex-start}
@@ -421,10 +384,6 @@ footer{
   .quote h2{font-size:1.9rem}
   .btn-mail{width:100%}
 }
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
@@ -435,18 +394,15 @@ footer{
 </head>
 <body>
 
-<!-- ═══════════════ ЭКРАН 1 · ХЕДЕР ═══════════════ -->
+
 <header class="hero" id="top">
   <div class="hero-layout">
     <div class="hero-inner">
       <p class="overline">приглашение на свидание</p>
       <h1 class="hero-title"><span>Яна,</span><span>пойдем на</span><span>свидание.</span></h1>
       <p class="hero-sub">Оставим этот вечер друг для друга.</p>
-      <!-- дату и время меняй здесь -->
       <p class="hero-date">26 декабря&nbsp;&nbsp;·&nbsp;&nbsp;15:00</p>
     </div>
-
-    <!-- картинка правой части первого экрана -->
     <div class="hero-art" aria-hidden="true">
       <img src="hero-image.webp" alt="">
     </div>
@@ -462,7 +418,6 @@ footer{
 </header>
 
 <main>
-<!-- ═══════════════ ЭКРАН 2 · КАРТА ═══════════════ -->
 <section class="plan" id="plan">
   <div class="wrap">
     <div class="quote reveal">
@@ -484,7 +439,6 @@ footer{
         <path id="routeDraw" class="route-draw" mask="url(#routeMask)"/>
       </svg>
 
-      <!-- КОТ (костян) -->
       <div class="cat cat-him" id="catHim" role="button" tabindex="0" title="это костян" aria-label="Кот Костян — нажми, чтобы погладить">
         <span class="cats-heart" aria-hidden="true">♥</span>
         <div class="cat-inner">
@@ -523,8 +477,6 @@ footer{
           </div>
         </div>
       </div>
-
-      <!-- КОШКА (яна) -->
       <div class="cat cat-her" id="catHer" role="button" tabindex="0" title="это яна" aria-label="Кошка Яна — нажми, чтобы погладить">
         <div class="cat-inner">
           <svg viewBox="0 0 120 150" aria-hidden="true">
@@ -563,8 +515,6 @@ footer{
           </div>
         </div>
       </div>
-
-      <!-- СТАНЦИЯ 1: РЕСТОРАН -->
       <article class="station station--a reveal">
         <div class="station-photo">
           <span class="photo-fallback" aria-hidden="true">🍷</span>
@@ -580,8 +530,6 @@ footer{
           <p></p>
         </div>
       </article>
-
-      <!-- СТАНЦИЯ 2: МАСТЕР-КЛАСС -->
       <article class="station station--b reveal" style="--d:.05s">
         <div class="station-photo">
           <span class="photo-fallback" aria-hidden="true">🎨</span>
@@ -597,8 +545,6 @@ footer{
           <p></p>
         </div>
       </article>
-
-      <!-- СТАНЦИЯ 3: ФИЛЬМ -->
       <article class="station station--a station--long reveal" style="--d:.05s">
         <div class="station-photo">
           <span class="photo-fallback" aria-hidden="true">🎬</span>
@@ -623,8 +569,6 @@ footer{
     </a>
   </div>
 </section>
-
-<!-- ═══════════════ ЭКРАН 3 · ПОЖЕЛАНИЯ ═══════════════ -->
 <section class="wishes" id="wishes">
   <div class="wishes-inner reveal">
     <p class="overline">детали вечера</p>
@@ -632,16 +576,8 @@ footer{
     <p class="wishes-hint">Пиши если хочешь отправь мне пожелание письмом.</p>
     <textarea id="wishesInput" maxlength="600"
       placeholder="например: хочу глинтвейн, плед и чтобы ты держал меня за руку…"></textarea>
-    <!-- статус отправки: пустой, пока ничего не происходит -->
     <p class="save-note"><span id="saveState" aria-live="polite"></span></p>
-
-    <!-- ═══════════════════════════════════════════════════════
-         ПОЧТА ДЛЯ ПОЖЕЛАНИЙ (скрытое поле, внешне не отображается).
-         Письма уходят на адрес из value через FormSubmit.co.
-         ВАЖНО: после первой отправки на эту почту придёт письмо
-         активации FormSubmit — нажми в нём «Activate Form».
-         ═══════════════════════════════════════════════════════ -->
-    <input type="hidden" id="hostEmail" value="badowsky.kostya@yandex.ru">
+    <input type="hidden" id="hostEmail" value="67dec8d7985fba93d7cef88da8b8430e">
 
     <button type="button" class="btn-mail" id="btnMail">Отправить пожелание на почту →</button>
   </div>
@@ -652,8 +588,6 @@ footer{
     </svg>
   </a>
 </section>
-
-<!-- ═══════════════ ЭКРАН 4 · ОТВЕТ ═══════════════ -->
 <section class="answer" id="answer">
   <div class="wrap">
     <div class="reveal">
@@ -668,16 +602,12 @@ footer{
   </div>
 </section>
 </main>
-
-<!-- ═══════════════ ФУТЕР ═══════════════ -->
 <footer class="reveal">
   <span class="foot-heart" aria-hidden="true">♥</span>
   <p class="foot-name">Костян</p>
   <!-- дату меняй и здесь -->
   <p class="foot-date">26 декабря 2026 · сделано с любовью и двумя котами</p>
 </footer>
-
-<!-- ═══════════════ МОДАЛКА ═══════════════ -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal-backdrop" id="modalBackdrop"></div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -698,7 +628,7 @@ footer{
   var $ = function(s){ return document.querySelector(s); };
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Плавные появления ---------- */
+  
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
@@ -706,7 +636,7 @@ footer{
   }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-  /* ---------- Карта: кривая линия + коты по скроллу ---------- */
+  
   var track   = $('#mapTrack'),
       svg     = $('#routeSvg'),
       pathT   = $('#routeTrack'),
@@ -730,14 +660,11 @@ footer{
     var a = centers[0], b = centers[1], c = centers[2], d;
 
     if(window.matchMedia('(max-width:720px)').matches){
-      /* мобильный зигзаг: линия быстро уходит в свободный «коридор»
-         сбоку от карточек, чтобы коты не перекрывали текст */
       var rightX = w - 42, leftX = 42;
       d = 'M '+a.x+' '+a.y+
         ' C '+rightX+' '+(a.y+26)+', '+rightX+' '+(b.y-96)+', '+b.x+' '+b.y+
         ' C '+leftX+' '+(b.y+26)+', '+leftX+' '+(c.y-96)+', '+c.x+' '+c.y;
     }else{
-      /* десктоп: S-образная кривая с вертикальными касательными */
       d = 'M '+a.x+' '+a.y+
         ' C '+a.x+' '+(a.y+(b.y-a.y)*.5)+', '+b.x+' '+(b.y-(b.y-a.y)*.5)+', '+b.x+' '+b.y+
         ' C '+b.x+' '+(b.y+(c.y-b.y)*.5)+', '+c.x+' '+(c.y-(c.y-b.y)*.5)+', '+c.x+' '+c.y;
@@ -798,8 +725,6 @@ footer{
     if(!img.complete) img.addEventListener('load', measure, {once:true});
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-
-  /* ---------- «Погладь кота» ---------- */
   document.querySelectorAll('.cat').forEach(function(cat){
     function meow(){
       if(cat.querySelector('.meow')) return;
@@ -814,8 +739,6 @@ footer{
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); meow(); }
     });
   });
-
-  /* ---------- Пожелания: тихое автосохранение ---------- */
   var KEY = 'date-wishes-yana';
   var textarea = $('#wishesInput'), saveState = $('#saveState'), saveTimer;
   function setStatus(t){ if(saveState) saveState.textContent = t; }
@@ -826,10 +749,6 @@ footer{
       try{ localStorage.setItem(KEY, textarea.value); }catch(e){}
     }, 350);
   });
-
-  /* ---------- РЕАЛЬНАЯ отправка письма на почту из #hostEmail ----------
-     Сервис FormSubmit.co (без бэкенда): POST JSON на /ajax/<адрес>.
-     Первая отправка = письмо активации владельцу почты (один раз). */
   var mailBtn = $('#btnMail'), mailBtnText = mailBtn.textContent, mailBusy = false;
 
   function mailFallback(to, text){
@@ -892,8 +811,6 @@ footer{
       mailFallback(to, text);
     });
   });
-
-  /* ---------- Кнопки ---------- */
   var yesBtn = $('#btnYes'), noBtn = $('#btnNo'), answerSub = $('#answerSub');
   var modal = $('#modal'), modalCard = $('#modalCard');
 
@@ -908,8 +825,6 @@ footer{
     }
   });
   yesBtn.addEventListener('click', openModal);
-
-  /* ---------- Модалка + конфетти ---------- */
   var confettiBox = $('#confetti'), confettiTimer;
   function confetti(){
     confettiBox.innerHTML = '';
